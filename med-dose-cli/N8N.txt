@@ -1,0 +1,77 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "verify-med",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fb5bec29-c9ad-48a7-b837-10b8d98e35f0",
+      "name": "Webhook",
+      "webhookId": "e3d73b1d-43c3-4842-b293-bc556d62c702"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "import subprocess\nimport json\nimport os\n\ndef main():\n    # Standard method to receive data in n8n Code Node\n    try:\n        # Try first method (standard)\n        data = items[0].get(\"json\", {})\n    except:\n        # Second method (fallback)\n        try:\n            data = _input[0].get(\"json\", {})\n        except:\n            data = {}\n    \n    drug = data.get(\"drug\")\n    dose = data.get(\"prescribed_dose\")\n    weight = data.get(\"weight_kg\")\n    age = data.get(\"age\")\n    gender = data.get(\"gender\", \"male\")\n    indication = data.get(\"indication\")\n    \n    # Check for required fields\n    if not all([drug, dose, weight, age, indication]):\n        return [{\n            \"json\": {\n                \"error\": \"Missing required fields\",\n                \"output\": \"\",\n                \"received\": str(data)\n            }\n        }]\n    \n    # ============================================\n    # 🔴 Enter your project path here 🔴\n    # ============================================\n    PROJECT_PATH = r\"C:\\Users\\YourName\\med-dose-cli\"\n    # ============================================\n    \n    VENV_PYTHON = os.path.join(PROJECT_PATH, \"venv\", \"Scripts\", \"python.exe\")\n    \n    # Build command using direct Python execution\n    cmd = [\n        VENV_PYTHON,\n        \"-c\",\n        f\"\"\"\nimport sys\nimport os\n\n# Add project path to Python PATH\nsys.path.insert(0, r\"{PROJECT_PATH}\")\n\ntry:\n    from src.med_dose.cli import main\nexcept ImportError as e:\n    print(f\"Import Error: {{e}}\")\n    print(f\"sys.path: {{sys.path}}\")\n    sys.exit(1)\n\n# Set command line arguments\nsys.argv = [\n    \"med-dose\", \"verify\",\n    \"--drug\", \"{drug}\",\n    \"--prescribed-dose\", \"{dose}\",\n    \"--weight-kg\", \"{weight}\",\n    \"--age\", \"{age}\",\n    \"--gender\", \"{gender}\",\n    \"--indication\", \"{indication}\"\n]\n\n# Execute main function\ntry:\n    main()\nexcept Exception as e:\n    print(f\"Execution Error: {{e}}\")\n    sys.exit(1)\n\"\"\"\n    ]\n    \n    try:\n        result = subprocess.run(\n            cmd,\n            capture_output=True,\n            text=True,\n            timeout=30,\n            cwd=PROJECT_PATH,\n            shell=True  # Required for Windows\n        )\n        \n        output = result.stdout\n        error = result.stderr\n        \n        if result.returncode != 0:\n            return [{\n                \"json\": {\n                    \"error\": error or \"Command failed\",\n                    \"output\": output,\n                    \"returncode\": result.returncode\n                }\n            }]\n        \n        return [{\n            \"json\": {\n                \"output\": output,\n                \"error\": \"\",\n                \"success\": True\n            }\n        }]\n        \n    except subprocess.TimeoutExpired:\n        return [{\n            \"json\": {\n                \"error\": \"Command timed out after 30 seconds\",\n                \"output\": \"\",\n                \"success\": False\n            }\n        }]\n    except Exception as e:\n        return [{\n            \"json\": {\n                \"error\": str(e),\n                \"output\": \"\",\n                \"success\": False\n            }\n        }]\n\n# Execute\nreturn main()"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "dff9915f-d99b-4585-bedb-1caca11e98b9",
+      "name": "Code in Python"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f08604e2-df4f-4ffc-a698-7369d225ed8a",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "f580f500d15cc53c8ed1b6a81dff9499770d44b7645954c65c914a5af53bfb51"
+  }
+}

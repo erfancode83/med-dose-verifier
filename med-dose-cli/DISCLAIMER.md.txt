@@ -1,0 +1,59 @@
+# DISCLAIMER / سلب مسئولیت
+
+<div align="center">
+
+**ENGLISH VERSION**
+
+</div>
+
+## 1. No Warranty
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+The medication dosage calculations provided by this software MAY BE INCORRECT. The authors make no guarantees regarding the accuracy, completeness, reliability, or timeliness of any calculations.
+
+## 2. Not a Medical Device
+
+This software is NOT a medical device. It has NOT been approved or cleared by the FDA, EMA, or any other health authority. It is NOT intended for clinical use, diagnosis, treatment, or prevention of any disease or condition.
+
+## 3. Educational Use Only
+
+This software is designed for **educational and research purposes only**. It is intended to help nursing and medical students practice dosage calculations in a controlled learning environment.
+
+## 4. No Liability
+
+IN NO EVENT SHALL THE AUTHORS, CONTRIBUTORS, OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+This includes, but is not limited to:
+- Medication errors
+- Patient harm or death
+- Incorrect dosing
+- Adverse drug reactions
+- Any other damages resulting from the use of this software
+
+## 5. User Responsibility
+
+**YOU ARE SOLELY RESPONSIBLE FOR:**
+
+- Verifying all calculations with current clinical guidelines
+- Consulting a licensed physician or pharmacist before administering any medication
+- Ensuring the correct dose for your specific patient
+- Checking for drug interactions, allergies, and contraindications
+- Following your institution's protocols and policies
+
+## 6. Data Sources
+
+This software uses:
+- **FDA OpenFDA API**: The FDA states that these data are for informational purposes and not for clinical decision-making
+- **Third-party LLM APIs (OpenRouter/DeepSeek)**: These models may produce inaccurate or hallucinated information
+
+The authors do not control or guarantee the accuracy of data from these sources.
+
+## 7. Acceptance of Terms
+
+By using, copying, modifying, or distributing this software, you acknowledge that you have read, understood, and agree to be bound by all the terms of this disclaimer.
+
+---
+
+<div align="center">
+

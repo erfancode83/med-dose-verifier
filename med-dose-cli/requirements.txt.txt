@@ -1,0 +1,13 @@
+# Core dependencies
+click>=8.1.0
+pydantic>=2.6.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Optional - for API server (if you want to run FastAPI)
+# fastapi>=0.115.0
+# uvicorn>=0.30.0
+
+# Optional - for development
+# pytest>=8.0.0
+# black>=24.0.0
